@@ -155,3 +155,10 @@ body{background:#f7f3e9}
 .project-dialog-link:hover{color:#fff;background:#42558a}
 @media(max-width:650px){.project-card-actions{gap:13px}.project-dialog{border-radius:14px}.project-dialog-summary{font-size:12px}.project-dialog-content{gap:18px}.project-highlight-list li{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.project-dialog-close{transition:none}}
+
+/* Four clear technical skill groups */
+.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tool-names{line-height:1.8}
+.toolkit-card:nth-child(4) .toolkit-icon{color:#5d6b9d;background:#e5e9f8}
+@media(max-width:650px){.toolkit-grid{grid-template-columns:1fr}}
+
