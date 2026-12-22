@@ -243,7 +243,8 @@ function ProjectsApp() {
       ))}
       <div className="coming-soon reveal">
         <span className="coming-mark">✳</span>
-        <p>More projects are brewing.<br /><span>I'm building one good thing at a time.</span></p>
+        <p>There’s more on GitHub.<br /><span>Explore my other repositories, with more projects on the way.</span></p>
+        <a className="project-link" href="https://github.com/Soumya1869?tab=repositories" target="_blank" rel="noreferrer">View repositories <span aria-hidden="true">↗</span></a>
         <span className="coming-line" />
         <span className="coming-number">03 / NEXT</span>
       </div>
