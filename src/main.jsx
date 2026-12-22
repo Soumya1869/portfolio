@@ -191,6 +191,30 @@ function ProjectsApp() {
   const [activeProject, setActiveProject] = useState(null);
 
   useEffect(() => {
+    const themeButton = document.querySelector(".theme-toggle");
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const applyTheme = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      themeButton?.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
+      themeButton?.setAttribute("title", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#211f26" : "#f4f0e8");
+    };
+    let themeChosen = false;
+    try { themeChosen = ["light", "dark"].includes(localStorage.getItem("portfolio-theme")); } catch { /* Storage may be unavailable. */ }
+    const toggleTheme = () => {
+      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      themeChosen = true;
+      try { localStorage.setItem("portfolio-theme", theme); } catch { /* Keep the choice for this visit. */ }
+      applyTheme(theme);
+    };
+    const followSystemTheme = (event) => { if (!themeChosen) applyTheme(event.matches ? "dark" : "light"); };
+    applyTheme(document.documentElement.dataset.theme || "light");
+    themeButton?.addEventListener("click", toggleTheme);
+    systemTheme.addEventListener("change", followSystemTheme);
+    const cleanupTheme = () => {
+      themeButton?.removeEventListener("click", toggleTheme);
+      systemTheme.removeEventListener("change", followSystemTheme);
+    };
     const menuButton = document.querySelector(".menu-toggle");
     const navigation = document.querySelector(".main-nav");
     const year = document.querySelector("#year");
@@ -223,6 +247,7 @@ function ProjectsApp() {
       }, { threshold: 0.14 });
       revealItems.forEach((item) => observer.observe(item));
       return () => {
+        cleanupTheme();
         observer.disconnect();
         menuButton?.removeEventListener("click", toggleMenu);
         navigation?.querySelectorAll("a").forEach((link) => link.removeEventListener("click", closeMenu));
@@ -231,6 +256,7 @@ function ProjectsApp() {
 
     revealItems.forEach((item) => item.classList.add("is-visible"));
     return () => {
+      cleanupTheme();
       menuButton?.removeEventListener("click", toggleMenu);
       navigation?.querySelectorAll("a").forEach((link) => link.removeEventListener("click", closeMenu));
     };
