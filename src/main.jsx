@@ -27,9 +27,9 @@ const projects = [
   {
     id: "teamspace",
     name: "TeamSpace",
-    category: "TEAM PROJECT MANAGEMENT",
+    category: "PROJECT MANAGEMENT",
     date: "2026",
-    status: "TEAM PROJECT",
+    status: "LIVE PROJECT",
     caption: "GOOD TEAMS, IN SYNC",
     number: "PROJECT / 002",
     summary:
